@@ -56,7 +56,7 @@ Example for VS Code (`settings.json`):
 
 ## Build Pipeline
 
-1. **Check for updates**: Every 5–30 minutes, the workflow checks the upstream OpenMono and Maple Mono repositories for new releases and commits. You can also run the workflow manually with `FORCE` enabled to skip the check and force a build.
+1. **Check for updates**: The workflow checks the upstream OpenMono and Maple Mono repositories for new releases and commits. It is scheduled every 5 minutes, but GitHub throttles frequent schedules, so in practice a check runs every few hours. You can also run the workflow manually with `FORCE` enabled to skip the check and force a build.
 2. **Fetch, build, fuse, and optimize**: When an update is detected, the workflow fetches OpenMono, builds Maple Mono from source, merges the fonts, and runs optimization steps:
    - OpenMono is built with Anomaly's proprietary Punch editor (not open-source) and commits precompiled fonts directly to its repository. Rather than building from source, the workflow pulls TTF files from the latest release tag (for release builds) or the `dev` branch (for commit builds).
    - Optimization steps: overwrite font metadata, set curve order, generate instructions and hints, add extrema, canonicalize contours and start points, simplify redundant control points, round coordinates to integers, and remove overlapping paths.
