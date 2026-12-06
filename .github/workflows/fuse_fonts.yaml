@@ -263,7 +263,7 @@ jobs:
           python-version: 3.13
           check-latest: true
 
-      # OpenMono 仓库里直接存着编译好的字体（用 Anomaly 的 Punch 构建，不开源），只取 TTF
+      # OpenMono is built with Anomaly's closed-source Punch editor; its repo ships the compiled TTFs, so fetch those
       - name: Fetch OpenMono
         if: >-
           ${{ needs.check-release-updates.outputs.IS_RELEASE_UPDATED == 'true' && env.MODE == 'Release' ||
@@ -319,7 +319,7 @@ jobs:
           mkdir -p "fused-fonts-XX"
 
           for STYLE in "Thin" "ThinItalic" "ExtraLight" "ExtraLightItalic" "Light" "LightItalic" "Regular" "Italic" "Medium" "MediumItalic" "SemiBold" "SemiBoldItalic" "Bold" "BoldItalic" "ExtraBold" "ExtraBoldItalic" "Black" "BlackItalic"; do
-            # Maple Mono 最粗只到 ExtraBold，OpenMono 的 Black 配 Maple 的 ExtraBold
+            # Maple Mono stops at ExtraBold, so OpenMono Black takes Maple ExtraBold
             MAPLE_STYLE="${STYLE/Black/ExtraBold}"
 
             if [[ "$NERD_SUFFIX" == "NF" ]]; then
@@ -402,7 +402,7 @@ jobs:
             [Github Workflow #${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
 
 
-            [不知道下载哪个?](${{ env.FUSION_URL }}?tab=readme-ov-file#下载哪个)
+            [Which one to download?](${{ env.FUSION_URL }}?tab=readme-ov-file#which-one-to-download)
           draft: false
           prerelease: false
           make_latest: true
@@ -427,7 +427,7 @@ jobs:
             [Github Workflow #${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
 
 
-            [不知道下载哪个?](${{ env.FUSION_URL }}?tab=readme-ov-file#下载哪个)
+            [Which one to download?](${{ env.FUSION_URL }}?tab=readme-ov-file#which-one-to-download)
           draft: false
           prerelease: true
           make_latest: false
