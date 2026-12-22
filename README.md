@@ -78,8 +78,8 @@ To build and publish this font in your own repository:
 
 Last check for upstream updates:
 
-- Beijing time (UTC+8): <!--BJT_TIME-->2026-12-22 11:54:13<!--BJT_TIME-->
-- UTC: <!--UTC_TIME-->2026-12-22 03:54:13<!--UTC_TIME-->
+- Beijing time (UTC+8): <!--BJT_TIME-->2026-12-22 18:57:46<!--BJT_TIME-->
+- UTC: <!--UTC_TIME-->2026-12-22 10:57:46<!--UTC_TIME-->
 
 ## Credits
 
